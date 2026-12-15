@@ -34,7 +34,7 @@ Repo layout (all live on `main`, deployed by GitHub Pages to rcwd.leamm.com):
 | `apps-script/Code.gs.sample` | How doPost wires Auth + Update. |
 | `tests/*.test.cjs` | Node tests with Apps Script stand-ins: `auth` (12), `update` (9), `email` (5). |
 | `docs/apple-hig-review.md` | HIG review notes. |
-| `.claude/skills/apple-design/` | Design review skill. |
+| `.claude/skills/apple-design/` | Design review skill (not committed; install from github.com/dickwu/apple-design-skill). |
 
 ### Features on the orders page (`/`)
 - Categories: Jersey เขียว / Jersey ขาว / หมวก RCWD / จัดส่ง / กำไร. Search (name, number, #order, class), date range, Excel export of what is shown with a **column picker** (per category, stored in `localStorage` `rcwd-export`).

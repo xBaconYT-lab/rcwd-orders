@@ -1,6 +1,6 @@
 # Design review: RCWD Jersey 2026 (iPhone)
 
-Reviewed with the installed [apple-design](../.claude/skills/apple-design/SKILL.md) skill against Apple's
+Reviewed with the installed [apple-design](https://github.com/dickwu/apple-design-skill) skill against Apple's
 Human Interface Guidelines. Platform: a web page used in iPhone Safari and as a home-screen web app
 (no framework, no build step), so Apple's principles and foundations apply fully and platform
 conventions where they translate; Thai UI; audience: a handful of team staff packing orders. Artifact:
