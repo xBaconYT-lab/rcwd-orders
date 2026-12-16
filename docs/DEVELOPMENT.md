@@ -1,8 +1,7 @@
-# RCWD Jersey 2026 — handoff for working locally with Claude Code
+# RCWD Jersey 2026: development notes
 
-This file is the whole picture of what was built in the cloud sessions, what is still pending on the
-Google side, the rules that must never be broken, and how to test. Paste it (or point Claude Code at it)
-when you continue on your own computer.
+What exists, what is still pending on the Google side, the rules that must never be broken, and how
+to test. Read this before changing the code.
 
 ## 0. Non‑negotiable rules
 
@@ -34,7 +33,6 @@ Repo layout (all live on `main`, deployed by GitHub Pages to rcwd.leamm.com):
 | `apps-script/Code.gs.sample` | How doPost wires Auth + Update. |
 | `tests/*.test.cjs` | Node tests with Apps Script stand-ins: `auth` (12), `update` (9), `email` (5). |
 | `docs/apple-hig-review.md` | HIG review notes. |
-| `.claude/skills/apple-design/` | Design review skill (not committed; install from github.com/dickwu/apple-design-skill). |
 
 ### Features on the orders page (`/`)
 - Categories: Jersey เขียว / Jersey ขาว / หมวก RCWD / จัดส่ง / กำไร. Search (name, number, #order, class), date range, Excel export of what is shown with a **column picker** (per category, stored in `localStorage` `rcwd-export`).
@@ -213,11 +211,7 @@ Where the button is: **in the Google Sheet menu, not on the website** — RCWD >
 3. Email.gs install (§4).
 4. Optional: Auth.gs tokens (README "ตั้งค่า") → no re-login every time, cache always editable.
 
-## 6. In-flight at handoff
-
-- Branch `claude/zen-goldberg-ksd0dx` carries a commit "signed-out fix": tick boxes and แก้ไข buttons stay visible when there are no credentials; tapping one opens the login with a message; a dashed banner above the list says "ข้อมูลที่เคยดึงไว้ ดูได้อย่างเดียว" with an เข้าสู่ระบบ button. This answers "แจกแล้ว button is gone on pc" (the PC had no saved login, so the page opened read-only from cache). Check PR status on GitHub; merge if green.
-
-## 7. Conventions for future changes
+## 6. Conventions for future changes
 
 - **Before committing a release run `sh scripts-stamp.sh`**: it rewrites `app.js?v=<commit>`, `styles.css?v=…`,
   `xlsx-lite.js?v=…` in both HTML files so Safari/GitHub Pages caches never serve an old script after a deploy

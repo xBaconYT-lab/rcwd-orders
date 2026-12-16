@@ -4,7 +4,7 @@
 >
 > - **Front end:** static GitHub Pages site, plain HTML/CSS/JS, no build step, no frameworks, no CDNs. A strict Content-Security-Policy (no inline scripts or styles). Includes a dependency-free `.xlsx` writer (`xlsx-lite.js`).
 > - **Back end:** Google Apps Script in `apps-script/` (token login with lockouts, a single-row web edit that logs old values, tick-off of handed-out orders, email summaries) and a small Cloudflare Worker in `mailer/` that sends the emails.
-> - **Safety rule:** the app never deletes or reorders customer rows; edits touch only named cells and are logged to separate tabs (see `docs/HANDOFF.md`).
+> - **Safety rule:** the app never deletes or reorders customer rows; edits touch only named cells and are logged to separate tabs (see `docs/DEVELOPMENT.md`).
 > - **Tests:** the Apps Script logic runs in Node against stand-ins for Google's services (`node tests/auth.test.cjs`, `update.test.cjs`, `email.test.cjs`), and the mailer has its own (`cd mailer && npm test`).
 >
 > The rest of this README is in Thai.
@@ -127,5 +127,3 @@
 - ทดสอบตรรกะของ Auth.gs ในเครื่อง (จำลอง PropertiesService/CacheService/Utilities): `node tests/auth.test.cjs`
   และ Update.gs กับชีตจำลอง: `node tests/update.test.cjs`, Email.gs กับ Gmail จำลอง: `node tests/email.test.cjs`
   (เขียนตัวอย่างอีเมลไว้ที่ `tests/out/email-sample.html`)
-- `.claude/skills/apple-design/` (ไม่ได้เก็บใน git ติดตั้งเองได้) คือสกิล [apple-design-skill](https://github.com/dickwu/apple-design-skill) สำหรับให้ Claude Code
-  รีวิวดีไซน์ตาม Human Interface Guidelines ของ Apple (ใช้รีวิวหน้านี้สำหรับ iPhone) อัปเดตด้วย `npx skills update apple-design`
